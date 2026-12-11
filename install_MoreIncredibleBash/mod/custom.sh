@@ -1094,6 +1094,10 @@ EOF
     fi
     MODS=$(foreign_mods)
     if [ -n "$MODS" ]; then
+        # Printed on every run while MIBSI is on the unit, not only the first refusal.
+        case " $MODS " in
+            *" MIBSI "*) echo "  !!! MIBSI IS ALREADY INSTALLED on this unit: it conflicts with this CarPlay install. Remove MIBSI with its own uninstaller first." ;;
+        esac
         if [ ! -f "$FOREIGN_MARK" ]; then
             : > "$FOREIGN_MARK"
             cat <<EOF
